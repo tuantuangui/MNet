@@ -8,16 +8,6 @@ pre {
   box-shadow: 0px 0px 5px #aaaaaa;
 }
 
-/* 初始时让有子菜单的菜单项默认添加展开类名 */
-.sidebar-menu li.has-treeview {
-    /* 默认添加展开类名，让子菜单显示 */
-    /* 这里不直接用 display 控制，而是利用原有的展开逻辑 */
-    transition: all 0.3s;
-}
-.sidebar-menu li.has-treeview.menu-open ul.treeview-menu {
-    display: block;
-}
-
 a {
   color: #008888;
   font-weight: bold;
@@ -80,4 +70,142 @@ a {
   color: #000000;
   font-weight: bold;
   font-size: 0.8rem;
+}
+
+/* Keep sidebar controls readable when AdminLTE reduces the sidebar to icons. */
+.main-sidebar #open_window {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.main-sidebar .nav-sidebar > br {
+  display: none;
+}
+
+.main-sidebar .nav-sidebar > .has-treeview {
+  margin-top: .5rem;
+}
+
+@media (min-width: 992px) {
+  .sidebar-mini.sidebar-collapse .main-sidebar .mnet-manual-label,
+  .sidebar-mini.sidebar-collapse .main-sidebar .nav-sidebar > .nav-item > .nav-link > p,
+  .sidebar-mini.sidebar-collapse .main-sidebar .nav-treeview {
+    display: none;
+  }
+
+  .sidebar-mini.sidebar-collapse .main-sidebar .nav-sidebar > .nav-item > .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-mini.sidebar-collapse .main-sidebar .nav-sidebar .nav-icon {
+    margin: 0;
+  }
+}
+
+.mnet-navbar-brand {
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main-header .brand-link,
+.main-header .navbar-brand,
+.content-wrapper .row > *,
+.content-wrapper .card-body {
+  min-width: 0;
+}
+
+.mnet-home-card {
+  padding-inline: clamp(1rem, 6vw, 6rem);
+}
+
+.mnet-home-card img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.content-wrapper .card-title,
+.content-wrapper .nav-link,
+.content-wrapper .card-body a,
+.content-wrapper .btn {
+  overflow-wrap: anywhere;
+}
+
+.content-wrapper .datatables {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.content-wrapper .form-control,
+.content-wrapper .selectize-control,
+.content-wrapper .shiny-input-container,
+.content-wrapper .bootstrap-select {
+  max-width: 100%;
+}
+
+@media (max-width: 991.98px) {
+  .main-header .mnet-navbar-brand {
+    display: none;
+  }
+
+  .main-header [data-widget="pushmenu"],
+  .main-sidebar .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .main-sidebar .nav-link p {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .content-wrapper .tab-pane > .row > [class*="col-sm-"],
+  .content-wrapper .card-body > .row > [class*="col-sm-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .content-wrapper .card-header,
+  .content-wrapper .card-body {
+    padding: .85rem;
+  }
+
+  .content-wrapper .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .content-wrapper .card-header::after {
+    display: none;
+  }
+
+  .content-wrapper .card-header .card-tools {
+    flex: 0 0 auto;
+    margin-right: 0;
+  }
+
+  .content-wrapper .nav-tabs {
+    row-gap: .25rem;
+  }
+
+  .content-wrapper .mnet-home-card img {
+    height: auto !important;
+  }
+
+  .content-wrapper .mnet-home-card .row > div + div {
+    margin-top: 1.25rem;
+  }
+
+  .content-wrapper .mnet-home-card span,
+  .content-wrapper .mnet-home-card p[style*="justify"] {
+    text-align: start !important;
+  }
 }

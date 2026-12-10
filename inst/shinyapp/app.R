@@ -78,6 +78,7 @@ ui <- shinyUI(
             header = bs4DashNavbar(
                 brand = span(
                     "| MNet for integrative analysis of metabolomic and transcriptomic data",
+                    class = "mnet-navbar-brand",
                     style = "margin-left: 10px;
                               color: #555555;
                               font-weight: bolder;
@@ -112,7 +113,7 @@ ui <- shinyUI(
                 elevation = 3,
                 collapsed = FALSE,
                 minified = TRUE,
-                expandOnHover = TRUE,
+                expandOnHover = FALSE,
                 fixed = TRUE,
                 id = NULL,
                 customArea = NULL,
@@ -123,7 +124,9 @@ ui <- shinyUI(
                 # tags$div(verbatimTextOutput("stats")),
                 actionButton(
                     inputId = "open_window",
-                    label = "Manual",
+                    label = span("Manual", class = "mnet-manual-label"),
+                    title = "Manual",
+                    `aria-label` = "Manual",
                     icon = shiny::icon("book-open"),
                     width = "100%",
                     status = "warning",
@@ -187,7 +190,7 @@ ui <- shinyUI(
                     bs4SidebarMenuItem(
                         text = "1. Subnetwork Analyser",
                         tabName = NULL,
-                        # icon = icon("circle-nodes"),
+                        icon = icon("circle-nodes"),
                         # badgeLabel = "3",
                         # badgeColor = "warning",
                         href = NULL,
@@ -209,7 +212,7 @@ ui <- shinyUI(
                     bs4SidebarMenuItem(
                         text = "2. Pathway Analysers",
                         tabName = NULL,
-                        # icon = icon("dna"),
+                        icon = icon("route"),
                         # badgeLabel = "6",
                         # badgeColor = "warning",
                         href = NULL,
@@ -303,7 +306,7 @@ ui <- shinyUI(
                     bs4SidebarMenuItem(
                         text = "3. Name Transform",
                         tabName = NULL,
-                        # icon = icon("dna"),
+                        icon = icon("right-left"),
                         # badgeLabel = "6",
                         # badgeColor = "warning",
                         href = NULL,
@@ -365,7 +368,7 @@ ui <- shinyUI(
                     bs4SidebarMenuItem(
                         text = "4. Group-wise Analysis",
                         tabName = NULL,
-                        # icon = icon("dna"),
+                        icon = icon("chart-column"),
                         # badgeLabel = "6",
                         # badgeColor = "warning",
                         href = NULL,
@@ -387,7 +390,7 @@ ui <- shinyUI(
                     bs4SidebarMenuItem(
                         text = "5. Machine Learning",
                         tabName = NULL,
-                        # icon = icon("dna"),
+                        icon = icon("brain"),
                         # badgeLabel = "6",
                         # badgeColor = "warning",
                         href = NULL,
@@ -433,7 +436,7 @@ ui <- shinyUI(
                     bs4SidebarMenuItem(
                         text = "6. Clinical Analysis",
                         tabName = NULL,
-                        # icon = icon("dna"),
+                        icon = icon("heart-pulse"),
                         # badgeLabel = "6",
                         # badgeColor = "warning",
                         href = NULL,
@@ -511,13 +514,7 @@ ui <- shinyUI(
         },
         #=== 1.5 bs4DashBody
         body = bs4DashBody(
-            tags$head(
-                tags$script(HTML('
-                $(document).ready(function() {
-                    $(".sidebar-menu li.has-treeview").addClass("menu-open");
-                });
-            '))
-            ),
+            tags$head(tags$script(src = "responsive.js", defer = NA)),
             includeCSS("www/styles.css"),
             tags$head(tags$link(
                 rel = "icon", type = "image/png", href = "favicon.png"
@@ -529,7 +526,7 @@ ui <- shinyUI(
                     bs4TabItem(tabName = "home", fluidRow(
                         bs4Card(
                             # 1
-                            style = "padding: 10px 10%;",
+                            class = "mnet-home-card",
                             inputId = NULL,
                             title = tags$b("MNet Documents"),
                             footer = NULL,
@@ -576,8 +573,8 @@ ui <- shinyUI(
                             tags$span(") for user-input metabolomic and transcriptomic data.",style = "font-size: 1.2rem; text-align: justify;"),
                             
                             br(),br(),
-                            tags$img(src = "http://www.mnet4all.com/mnet_manual/figure/overview.png",
-                                     # "http://www.mnet4all.com/MNet/image/Figure1.jpg",
+                            tags$img(src = "image/Figure1.png",
+                                     alt = "Figure 1. Overview of MNet, the dbMNet knowledgebase, and the R package and Shiny application.",
                                      style = "width: 100%; padding: 10px; border-radius: 10px; box-shadow: 0px 0px 10px #cdcdcd;"),
                             br(),br(),
                             tags$p("Functions", style = "font-size: 2rem; font-weight: bold;"),
@@ -680,9 +677,9 @@ ui <- shinyUI(
                                 encompasses **1,724 genes** and **3,217 metabolites** distributed across **86 metabolic pathways** and **11 metabolic categories**.
 
                                 Knowledgebase dbNet, designed for metabolism-related subnetwork analysis sourced from KEGG,
-                                BiGG, Reactome, SMPDB and WikiPathways, encompasses a total of **54,593 metabolite-gene pairs** and **51,719 metabolite-metabolite pairs** were documented.
+                                BiGG, Reactome, SMPDB and WikiPathways, contains **55,153 metabolite-gene pairs** and **52,779 metabolite-metabolite pairs**.
 
-                                These pairs involve **3,964 genes**, and **11,932 metabolites**.
+                                These pairs involve **4,018 genes** and **12,177 metabolites**.
 
                                 The source code for compiling the knowledgebase dbMNet is available here:
 
@@ -690,7 +687,7 @@ ui <- shinyUI(
 
                                 <hr />
 
-                                ## **2. Knowledgebase dbMNet V202608 can be downloaded here.**
+                                ## **2. Knowledgebase dbMNet V202610 can be downloaded here.**
 
                                 <br />
                                 "
@@ -699,14 +696,14 @@ ui <- shinyUI(
                                 column(
                                     width = 9,
                                     tags$a(
-                                        href = "http://www.mnet4all.com/MNet/dbMNet/dbMNet-V202608.zip",
-                                        "http://www.mnet4all.com/MNet/dbMNet/dbMNet-V202608.zip"
+                                        href = "dbMNet/dbMNet-V202610.zip",
+                                        "dbMNet-V202610.zip"
                                     )
                                 ),
                                 column(
                                     width = 3,
                                     downloadButton(
-                                        outputId = "download_db202411",
+                                        outputId = "download_db202610",
                                         label = "Download",
                                         class = NULL,
                                         icon = icon("circle-down"),
@@ -7040,7 +7037,7 @@ server <- shinyServer(function(session, input, output) {
     {
         output$db_kegg <- renderDT({
             db_kegg <- read.table(
-                "www/dbMNet/dbMNet-V202411/dbKEGG.txt",
+                "www/dbMNet/dbMNet-V202610/dbKEGG.txt",
                 header = T,
                 sep = "\t",
                 stringsAsFactors = F
@@ -7067,7 +7064,7 @@ server <- shinyServer(function(session, input, output) {
         
         output$db_net <- renderDT({
             db_net <- read.table(
-                "www/dbMNet/dbMNet-V202411/dbNet2.txt",
+                "www/dbMNet/dbMNet-V202610/dbNet2.txt",
                 header = T,
                 sep = "\t",
                 stringsAsFactors = F
@@ -7091,12 +7088,12 @@ server <- shinyServer(function(session, input, output) {
             )
         }, server = TRUE)
         
-        output$download_db202411 <- downloadHandler(
+        output$download_db202610 <- downloadHandler(
             filename = function() {
-                "dbMNet-V202411.zip"
+                "dbMNet-V202610.zip"
             },
             content = function(file) {
-                file.copy(from = "www/dbMNet/dbMNet-V202411.zip", to = file)
+                file.copy(from = "www/dbMNet/dbMNet-V202610.zip", to = file)
             }
         )
         

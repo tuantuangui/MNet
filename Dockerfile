@@ -59,8 +59,9 @@ RUN apt-get update -qq \
         r-bioc-suprahex \
     && rm -rf /var/lib/apt/lists/*
 
-# dnet is not available on r2u; install it from GitHub (supraHex/igraph already installed above)
-RUN Rscript -e 'remotes::install_github("hfang-bristol/dnet", upgrade = "never")'
+# dnet is not available on r2u. Install the public source archive directly to
+# avoid requiring the GitHub API (and its unauthenticated rate limit).
+RUN Rscript -e 'remotes::install_url("https://github.com/hfang-bristol/dnet/archive/refs/heads/master.tar.gz", upgrade = "never")'
 
 # Install MNet from the local source tree (dependencies already satisfied above)
 COPY . /opt/MNet
