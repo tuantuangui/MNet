@@ -55,7 +55,11 @@ Imports:
     DT,
     colourpicker,
     shinyWidgets,
-    Cairo
+    Cairo,
+    callr,
+    ggsci,
+    markdown,
+    shinyjs
 Remotes:
     hfang-bristol/supraHex,
     hfang-bristol/dnet,

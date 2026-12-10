@@ -8,9 +8,9 @@
 
 - **Algorithm for metabolism-related subnetwork analysis:** Maximising the potential of our well-established <font color="CadetBlue">**dnet**</font> algorithm in integrative analysis of metabolomic and transcriptomic data to provide a systems-level understanding of metabolic interconnections
 
-<img src="https://tuantuangui.github.io/MNet/articles/data/Figure1.png" width="100%" style="border-radius: 10px; border: 2px solid #aaaaaa"/>
+![Figure 1. Overview of the MNet knowledgebase, analysis methods, R package, and Shiny app.](www/image/Figure1.png)
 
-<font size="3" color="CadetBlue">**Figure 1. Overview of the analytical model underlying MNet.** **(A)** The MNet model includes three primary components: _**Knowledgebase**_, _**Algorithm**_, and _**Deployment**_. Their interconnected relationships are illustrated. **(B)** The _**Knowledgebase**_ component comprises gene-metabolite pairs sourced from five primary data sources. This comprehensive knowledgebase forms the foundation for both extended pathway and subnetwork analyses (see the next _**Algorithm**_ component). **(C)** The _**Algorithm**_ component includes methods for extended pathway and metabolism-related subnetwork analyses. Extended pathway analyses (implemented in ePEA, ePDA, and eSEA) consider both genes and metabolites, while metabolism-related subnetwork analysis employs our previously well-established algorithm ‘dnet’ to explore interactions involving genes and metabolites. **(D)** The _**Deployment**_ component includes its use via programmatically accessible R functions and an intuitive Shiny user interface.</font>
+**Figure 1. Overview of MNet.** **(A)** MNet extends dnet from gene-level analysis to joint metabolite- and gene-level analysis. The dbMNet knowledgebase combines dbKEGG for extended pathway analysis and dbNet for metabolism-related subnetwork analysis. **(B)** MNet is deployed as an R package and a Shiny application. The panel shows the R package functions, the Shiny navigation, and example outputs from sNETlyser, ePEAlyser, ePDAlyser, and eSEAlyser.
 
 ## 2. Get Started
 
@@ -22,7 +22,7 @@ R (http://www.r-project.org) is a language and environment for statistical compu
 
 - Quick link for Windows: [Download R for Windows](https://cran.r-project.org/bin/windows/base/).
 
-- Quick link for Mac: [Download R for Mac OS X 11](https://cran.r-project.org/bin/macosx/big-sur-arm64/base/).
+- Quick link for macOS: [Download R for macOS](https://cran.r-project.org/bin/macosx/).
 
 - Below are shell command lines in Terminal (for Linux):
 
